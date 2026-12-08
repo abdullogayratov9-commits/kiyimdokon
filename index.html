@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiyim Store — Erkaklar Kiyimlari Do'koni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       CSS O'ZGARUVCHILAR (CUSTOM PROPERTIES) VA ASOSIY SOZLAMALAR
+    ====================================================================== */
+    :root {
+      --bg-primary: #0b0d12;
+      --bg-secondary: #121620;
+      --bg-card: #161b26;
+      --bg-card-hover: #1d2433;
+      --bg-glass: rgba(11, 13, 18, 0.78);
+      --text-primary: #f5f7fa;
+      --text-secondary: #9aa4b8;
+      --text-muted: #68738a;
+      --accent: #d4af37;
+      --accent-hover: #e5c454;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --accent-glow: rgba(212, 175, 55, 0.32);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --error: #ef4444;
+      --error-bg: rgba(239, 68, 68, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-pill: 999px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 22px 48px rgba(0, 0, 0, 0.55);
+      --transition-fast: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1280px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    /* =====================================================================
+       SCROLL-REVEAL VA KEYFRAME ANIMATSIYALAR
+    ====================================================================== */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% {
+        box-shadow: 0 0 0 0 var(--accent-glow);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+      }
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       NAVIGATSIYA PANELI (HEADER) VA MOBIL MENYU
+    ====================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .site-header.scrolled {
+      background: rgba(11, 13, 18, 0.94);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      transition: transform var(--transition-fast);
+    }
+
+    .brand:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent) 0%, #9d7b19 100%);
+      color: #0b0d12;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .brand-text span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0.35rem 0;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width var(--transition-smooth);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent) 0%, #c69d26 100%);
+      color: #0b0d12;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 22px var(--accent-glow);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .hamburger-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .hamburger-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 20px;
+    }
+
+    .hamburger-lines span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .hamburger-btn.open .hamburger-lines span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger-btn.open .hamburger-lines span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger-btn.open .hamburger-lines span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobil navigatsiya tortmasi (Drawer) */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast);
+    }
+
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(82vw, 340px);
+      z-index: 130;
+      background: var(--bg-secondary);
+      border-left: 1px solid var(--border-strong);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transform: translateX(100%);
+      transition: transform var(--transition-smooth);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .drawer-link {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .drawer-link:hover {
+      background: var(--bg-card-hover);
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    /* =====================================================================
+       HERO BO'LIMI
+    ====================================================================== */
+    .hero {
+      position: relative;
+      padding: 3.5rem 0 4.5rem;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -140px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 5vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.15rem;
+      animation: fadeUp 0.75s ease both;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--accent) 0%, #f5df8c 55%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.03rem;
+      max-width: 560px;
+      margin-bottom: 1.75rem;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.25rem;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      animation: fadeUp 1.1s ease both;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-hover);
+      background: var(--bg-secondary);
+      animation: fadeUp 0.85s ease both;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-visual:hover img {
+      transform: scale(1.04);
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      left: 1.1rem;
+      right: 1.1rem;
+      bottom: 1.1rem;
+      background: rgba(18, 22, 32, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .floating-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .floating-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .size-chip-row {
+      display: flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .size-mini {
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       AFZALLIKLAR BARI
+    ====================================================================== */
+    .features-strip {
+      padding: 1.5rem 0 3.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .feature-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .feature-box:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.4);
+      background: var(--bg-card);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .feature-box h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .feature-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       KATALOG, FILTR VA QIDIRUV
+    ====================================================================== */
+    .catalog-section {
+      padding: 3.5rem 0 4.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.5vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      max-width: 620px;
+      font-size: 0.96rem;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cat-btn {
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .cat-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .cat-btn.active {
+      color: #0b0d12;
+      background: var(--accent);
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 250px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.72rem 1rem 0.72rem 2.5rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .result-counter {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       MAHSULOTLAR KARTALARI (GRID)
+    ====================================================================== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth), background var(--transition-fast);
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(212, 175, 55, 0.42);
+      box-shadow: var(--shadow-hover);
+      background: var(--bg-card-hover);
+    }
+
+    .product-media {
+      position: relative;
+      height: 270px;
+      overflow: hidden;
+      background: #0e121b;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.07);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 13, 18, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .product-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.85rem;
+    }
+
+    .product-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .product-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .product-price {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .product-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .size-selector-block {
+      margin-top: auto;
+      padding-top: 0.4rem;
+    }
+
+    .size-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .size-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+    }
+
+    .size-pill {
+      padding: 0.48rem 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      transition: all var(--transition-fast);
+    }
+
+    .size-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .size-pill.selected {
+      background: var(--accent);
+      color: #0b0d12;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .card-order-btn {
+      width: 100%;
+      margin-top: 0.85rem;
+      padding: 0.82rem 1rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent) 0%, #c69d26 100%);
+      color: #0b0d12;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .card-order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px var(--accent-glow);
+      filter: brightness(1.05);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    /* =====================================================================
+       SAHIFADAGI BUYURTMA FORMASI BO'LIMI
+    ====================================================================== */
+    .order-section {
+      padding: 3.5rem 0 5rem;
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .order-summary-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .summary-item-box {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      margin: 1rem 0;
+    }
+
+    .summary-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .summary-meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .summary-meta-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-meta-row span {
+      color: var(--text-secondary);
+    }
+
+    .summary-meta-row strong {
+      color: var(--text-primary);
+    }
+
+    .order-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .form-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-label .req {
+      color: var(--accent);
+    }
+
+    .form-control,
+    .form-select {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.94rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: #0e121b;
+    }
+
+    .form-control.invalid,
+    .form-select.invalid {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px var(--error-bg);
+    }
+
+    .phone-group {
+      display: flex;
+      align-items: stretch;
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .phone-group:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .phone-group.invalid {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px var(--error-bg);
+    }
+
+    .phone-prefix {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 0.9rem;
+      background: rgba(212, 175, 55, 0.12);
+      border-right: 1px solid var(--border-subtle);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .phone-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.78rem 0.9rem;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .field-error {
+      min-height: 1.15rem;
+      font-size: 0.79rem;
+      color: #f87171;
+    }
+
+    .modal-size-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .submit-order-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.95rem 1.4rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent) 0%, #c69d26 100%);
+      color: #0b0d12;
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 10px 26px var(--accent-glow);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .submit-order-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(212, 175, 55, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .submit-order-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(11, 13, 18, 0.25);
+      border-top-color: #0b0d12;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .status-banner {
+      margin-top: 1rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .status-banner.show {
+      display: block;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .status-banner.success {
+      background: var(--success-bg);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .status-banner.error {
+      background: var(--error-bg);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    /* =====================================================================
+       BUYURTMA MODAL OYNASI
+    ====================================================================== */
+    .order-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .order-modal-backdrop.open {
+      display: flex;
+    }
+
+    .order-modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+      animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-head h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .close-modal-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .close-modal-btn:hover {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    /* =====================================================================
+       TOAST XABARNOMA
+    ====================================================================== */
+    .toast-box {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 250;
+      max-width: min(92vw, 390px);
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-box.success {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    .toast-box.error {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    /* =====================================================================
+       FOOTER
+    ====================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      padding: 2.5rem 0 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & DESKTOP)
+    ====================================================================== */
+    @media (min-width: 640px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hamburger-btn {
+        display: none;
+      }
+
+      .hero {
+        padding: 4.5rem 0 5rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3rem;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .filter-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .order-layout {
+        grid-template-columns: 0.92fr 1.08fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===================================================================
+       YUQORI NAVIGATSIYA PANELI
+  ==================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Kiyim Store bosh sahifa">
+        <div class="brand-mark">KS</div>
+        <div class="brand-text">Kiyim <span>Store</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Asosiy menyu">
+        <a href="#top" class="nav-link active">Bosh sahifa</a>
+        <a href="#catalog" class="nav-link">Katalog</a>
+        <a href="#order-section" class="nav-link">Buyurtma berish</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-primary" id="headerOrderBtn">
+          Buyurtma berish
+        </button>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Mobil menyuni ochish" aria-expanded="false">
+          <div class="hamburger-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil menyu fon qoplamasi va tortmasi -->
+  <div class="mobile-drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobil navigatsiya">
+    <div class="drawer-header">
+      <div class="brand">
+        <div class="brand-mark">KS</div>
+        <div class="brand-text">Kiyim <span>Store</span></div>
+      </div>
+      <button type="button" class="close-modal-btn" id="closeDrawerBtn" aria-label="Menyuni yopish">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#top" class="drawer-link">Bosh sahifa</a>
+      <a href="#catalog" class="drawer-link">Erkaklar kiyimlari</a>
+      <a href="#order-section" class="drawer-link">Buyurtma rasmiylashtirish</a>
+    </nav>
+    <button type="button" class="btn-primary" id="drawerOrderBtn" style="margin-top: auto;">
+      Tezkor buyurtma berish
+    </button>
+  </aside>
+
+  <main id="top">
+    <!-- =================================================================
+         HERO BO'LIMI
+    ================================================================== -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">2026 Erkaklar Kolleksiyasi &bull; M, XM, XL, X</div>
+          <h1 class="hero-title">
+            Zamonaviy erkaklar uslubi — <span>Kiyim Store</span> bilan
+          </h1>
+          <p class="hero-desc">
+            Sifatli kurtkalar, tabiiy paxtadan futbolkalar, qulay shimlar va zamonaviy sviterlar.
+            O'zingizga mos o'lchamni (M, XM, XL, X) tanlang va O'zbekiston bo'ylab tez buyurtma bering.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalog" class="btn-primary">Katalogni ko'rish</a>
+            <button type="button" class="btn-secondary" id="heroOrderBtn">Xarid qilish</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>M / XM / XL / X</strong>
+              <span>Barcha o'lchamlar</span>
+            </div>
+            <div class="stat-item">
+              <strong>14 Hudud</strong>
+              <span>Butun O'zbekiston</span>
+            </div>
+            <div class="stat-item">
+              <strong>24/7</strong>
+              <span>Tezkor qabul</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80"
+            alt="Erkaklar kurtkasi va zamonaviy kiyim uslubi"
+            onerror="this.onerror=null;this.src='https://placehold.co/900x540/161b26/d4af37?text=Kiyim+Store+Erkaklar+Modasi';"
+          />
+          <div class="hero-floating-card">
+            <div>
+              <div class="floating-title">Klassik &amp; Qishki Kurtkalar</div>
+              <div class="floating-sub">Qulay bichim, chidamli mato</div>
+            </div>
+            <div class="size-chip-row">
+              <span class="size-mini">M</span>
+              <span class="size-mini">XM</span>
+              <span class="size-mini">XL</span>
+              <span class="size-mini">X</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         AFZALLIKLAR BO'LIMI
+    ================================================================== -->
+    <section class="features-strip">
+      <div class="container features-grid">
+        <div class="feature-box reveal">
+          <div class="feature-icon">01</div>
+          <div>
+            <h3>Aniq o'lchamlar: M, XM, XL, X</h3>
+            <p>Har bir model uchun qulay o'lcham jadvali va aniq moslik kafolati.</p>
+          </div>
+        </div>
+        <div class="feature-box reveal">
+          <div class="feature-icon">02</div>
+          <div>
+            <h3>Barcha shahar va viloyatlarga</h3>
+            <p>Toshkent, Samarqand, Buxoro, Farg'ona vodiysi va boshqa barcha hududlarga yetkazish.</p>
+          </div>
+        </div>
+        <div class="feature-box reveal">
+          <div class="feature-icon">03</div>
+          <div>
+            <h3>Tezkor buyurtma tasdig'i</h3>
+            <p>Ma'lumotlaringizni kiriting — buyurtmangiz darhol qabul qilinadi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         MAHSULOTLAR KATALOGI
+    ================================================================== -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Katalog</span>
+          <h2 class="section-title">Erkaklar kiyimlari to'plami</h2>
+          <p class="section-subtitle">
+            Kurtka, futbolka, shim va sviterlarni tanlang. Har bir kiyim ostidan kerakli o'lchamni (M, XM, XL, X) belgilab buyurtma bering.
+          </p>
+        </div>
+
+        <div class="filter-toolbar reveal">
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Kiyim turlari">
+            <button type="button" class="cat-btn active" data-category="Barchasi">Barchasi</button>
+            <button type="button" class="cat-btn" data-category="Kurtkalar">Kurtkalar</button>
+            <button type="button" class="cat-btn" data-category="Futbolkalar">Futbolkalar</button>
+            <button type="button" class="cat-btn" data-category="Shimlar">Shimlar</button>
+            <button type="button" class="cat-btn" data-category="Sviter & Xudi">Sviter &amp; Xudi</button>
+          </div>
+
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">&#128269;</span>
+              <input
+                type="search"
+                id="productSearchInput"
+                class="search-input"
+                placeholder="Masalan: kurtka, futbolka, shim..."
+                aria-label="Kiyim qidirish"
+              />
+            </div>
+            <div class="result-counter" id="resultCounter">0 ta mahsulot</div>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SAHIFADAGI ASOSIY BUYURTMA FORMASI VA XARID XULOSASI
+    ================================================================== -->
+    <section class="order-section" id="order-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Xarid va yetkazib berish</span>
+          <h2 class="section-title">Buyurtma ma'lumotlarini to'ldiring</h2>
+          <p class="section-subtitle">
+            Ism, familiya, +998 telefon raqami, tanlangan kiyim va o'lcham hamda shahringizni ko'rsating.
+          </p>
+        </div>
+
+        <div class="order-layout">
+          <!-- Chap ustun: Tanlangan mahsulot xulosasi -->
+          <aside class="order-summary-panel reveal" aria-label="Tanlangan buyurtma xulosasi">
+            <span class="section-kicker">Tanlangan mahsulot</span>
+            <h3 style="font-size: 1.2rem; font-weight: 800; margin-top: 0.25rem;">Xarid tafsilotlari</h3>
+
+            <div class="summary-item-box">
+              <img
+                id="summaryImg"
+                src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=300&q=80"
+                alt="Tanlangan kiyim rasmi"
+                class="summary-thumb"
+                onerror="this.onerror=null;this.src='https://placehold.co/150x150/161b26/d4af37?text=Kiyim';"
+              />
+              <div>
+                <div id="summaryProductName" style="font-weight: 700; font-size: 1rem;">Klassik Charm Kurtka</div>
+                <div id="summaryCategory" style="font-size: 0.82rem; color: var(--text-secondary);">Kurtkalar</div>
+              </div>
+            </div>
+
+            <div class="summary-meta-row">
+              <span>Xarid qilinayotgan kiyim:</span>
+              <strong id="summaryItemText">Klassik Charm Kurtka</strong>
+            </div>
+            <div class="summary-meta-row">
+              <span>Tanlangan razmer:</span>
+              <strong id="summarySizeText" style="color: var(--accent);">XM</strong>
+            </div>
+            <div class="summary-meta-row">
+              <span>Narxi:</span>
+              <strong id="summaryPriceText">420 000 so'm</strong>
+            </div>
+            <div class="summary-meta-row">
+              <span>Manzil (Shahar / Viloyat):</span>
+              <strong id="summaryCityText">Toshkent shahri</strong>
+            </div>
+          </aside>
+
+          <!-- O'ng ustun: Buyurtma formasi -->
+          <div class="order-form-card reveal">
+            <form id="pageOrderForm" novalidate>
+              <div class="form-grid two-col">
+                <div class="form-group">
+                  <label for="pageFirstName" class="form-label">Ism <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="pageFirstName"
+                    name="firstName"
+                    class="form-control"
+                    placeholder="Masalan: Jasur"
+                    required
+                  />
+                  <span class="field-error" id="err-pageFirstName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="pageLastName" class="form-label">Familiya <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="pageLastName"
+                    name="lastName"
+                    class="form-control"
+                    placeholder="Masalan: Karimov"
+                    required
+                  />
+                  <span class="field-error" id="err-pageLastName"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pagePhone" class="form-label">Telefon raqam (+998) <span class="req">*</span></label>
+                <div class="phone-group" id="pagePhoneGroup">
+                  <span class="phone-prefix">+998</span>
+                  <input
+                    type="tel"
+                    id="pagePhone"
+                    name="phone"
+                    class="phone-input"
+                    placeholder="90 123 45 67"
+                    inputmode="numeric"
+                    maxlength="12"
+                    required
+                  />
+                </div>
+                <span class="field-error" id="err-pagePhone"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="pageProductSelect" class="form-label">Qanday narsani xarid qilgani <span class="req">*</span></label>
+                <select id="pageProductSelect" name="productId" class="form-select"></select>
+                <span class="field-error" id="err-pageProductSelect"></span>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Razmer (M, XM, XL, X) <span class="req">*</span></span>
+                <div class="modal-size-pills" id="pageSizePills" role="group" aria-label="Razmer tanlash">
+                  <button type="button" class="size-pill" data-size="M">M</button>
+                  <button type="button" class="size-pill selected" data-size="XM">XM</button>
+                  <button type="button" class="size-pill" data-size="XL">XL</button>
+                  <button type="button" class="size-pill" data-size="X">X</button>
+                </div>
+                <span class="field-error" id="err-pageSize"></span>
+              </div>
+
+              <div class="form-grid two-col">
+                <div class="form-group">
+                  <label for="pageCitySelect" class="form-label">Manzil — Shahar / Viloyat <span class="req">*</span></label>
+                  <select id="pageCitySelect" name="city" class="form-select" required></select>
+                  <span class="field-error" id="err-pageCitySelect"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="pageAddressDetail" class="form-label">Ko'cha, uy yoki mo'ljal</label>
+                  <input
+                    type="text"
+                    id="pageAddressDetail"
+                    name="addressDetail"
+                    class="form-control"
+                    placeholder="Masalan: Amir Temur ko'chasi, 15-uy"
+                  />
+                  <span class="field-error" id="err-pageAddressDetail"></span>
+                </div>
+              </div>
+
+              <button type="submit" class="submit-order-btn" id="pageSubmitBtn">
+                <span>Buyurtmani yuborish</span>
+              </button>
+
+              <div class="status-banner" id="pageStatusBanner" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       BUYURTMA MODAL OYNASI
+  ====================================================================== -->
+  <div class="order-modal-backdrop" id="orderModalBackdrop" aria-hidden="true">
+    <div class="order-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Tezkor buyurtma berish</h3>
+        <button type="button" class="close-modal-btn" id="closeModalBtn" aria-label="Oynani yopish">&times;</button>
+      </div>
+
+      <form id="modalOrderForm" novalidate>
+        <div class="form-grid two-col">
+          <div class="form-group">
+            <label for="modalFirstName" class="form-label">Ism <span class="req">*</span></label>
+            <input
+              type="text"
+              id="modalFirstName"
+              name="firstName"
+              class="form-control"
+              placeholder="Ismingiz"
+              required
+            />
+            <span class="field-error" id="err-modalFirstName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="modalLastName" class="form-label">Familiya <span class="req">*</span></label>
+            <input
+              type="text"
+              id="modalLastName"
+              name="lastName"
+              class="form-control"
+              placeholder="Familiyangiz"
+              required
+            />
+            <span class="field-error" id="err-modalLastName"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modalPhone" class="form-label">Telefon raqam (+998) <span class="req">*</span></label>
+          <div class="phone-group" id="modalPhoneGroup">
+            <span class="phone-prefix">+998</span>
+            <input
+              type="tel"
+              id="modalPhone"
+              name="phone"
+              class="phone-input"
+              placeholder="90 123 45 67"
+              inputmode="numeric"
+              maxlength="12"
+              required
+            />
+          </div>
+          <span class="field-error" id="err-modalPhone"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="modalProductSelect" class="form-label">Qanday narsani xarid qilgani <span class="req">*</span></label>
+          <select id="modalProductSelect" name="productId" class="form-select"></select>
+          <span class="field-error" id="err-modalProductSelect"></span>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Razmer (M, XM, XL, X) <span class="req">*</span></span>
+          <div class="modal-size-pills" id="modalSizePills">
+            <button type="button" class="size-pill" data-size="M">M</button>
+            <button type="button" class="size-pill selected" data-size="XM">XM</button>
+            <button type="button" class="size-pill" data-size="XL">XL</button>
+            <button type="button" class="size-pill" data-size="X">X</button>
+          </div>
+          <span class="field-error" id="err-modalSize"></span>
+        </div>
+
+        <div class="form-grid two-col">
+          <div class="form-group">
+            <label for="modalCitySelect" class="form-label">Manzil — Shahar / Viloyat <span class="req">*</span></label>
+            <select id="modalCitySelect" name="city" class="form-select" required></select>
+            <span class="field-error" id="err-modalCitySelect"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="modalAddressDetail" class="form-label">Ko'cha / Uy raqami</label>
+            <input
+              type="text"
+              id="modalAddressDetail"
+              name="addressDetail"
+              class="form-control"
+              placeholder="Masalan: Chilonzor 9-kv, 12-uy"
+            />
+            <span class="field-error" id="err-modalAddressDetail"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-order-btn" id="modalSubmitBtn">
+          <span>Buyurtmani tasdiqlash</span>
+        </button>
+
+        <div class="status-banner" id="modalStatusBanner" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast xabarnoma -->
+  <div class="toast-box" id="toastBox" role="alert" aria-live="assertive"></div>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <div class="brand-mark">KS</div>
+        <div class="brand-text">Kiyim <span>Store</span></div>
+      </div>
+      <p class="footer-copy">
+        &copy; <span id="currentYear"></span> Kiyim Store — Erkaklar kiyimlari do'koni. Barcha huquqlar himoyalangan.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT LOGIKASI: KATALOG, FILTR, VALIDATSIYA VA TELEGRAM BOT API
+  ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Telegram Bot sozlamalari
+      const TELEGRAM_BOT_TOKEN = '9080905806:AAGK-6BZb0P4ngHcCRexhRs6B5_14NZOoc4';
+      const TELEGRAM_CHAT_ID = '-1005991556560';
+
+      // Mavjud razmerlar (foydalanuvchi so'roviga muvofiq)
+      const SIZES = ['M', 'XM', 'XL', 'X'];
+
+      // O'zbekiston bo'yicha barcha viloyat va shaharlar ro'yxati
+      const UZBEKISTAN_CITIES = [
+        'Toshkent shahri',
+        'Toshkent viloyati — Chirchiq',
+        'Toshkent viloyati — Olmaliq',
+        'Toshkent viloyati — Angren',
+        'Toshkent viloyati — Bekobod',
+        'Toshkent viloyati — Yangiyo\'l',
+        'Samarqand shahri',
+        'Samarqand viloyati — Kattaqo\'rg\'on',
+        'Samarqand viloyati — Urgut',
+        'Buxoro shahri',
+        'Buxoro viloyati — G\'ijduvon',
+        'Buxoro viloyati — Kogon',
+        'Andijon shahri',
+        'Andijon viloyati — Asaka',
+        'Andijon viloyati — Xonobod',
+        'Farg\'ona shahri',
+        'Farg\'ona viloyati — Qo\'qon',
+        'Farg\'ona viloyati — Marg\'ilon',
+        'Namangan shahri',
+        'Namangan viloyati — Chust',
+        'Namangan viloyati — Pop',
+        'Qashqadaryo — Qarshi shahri',
+        'Qashqadaryo — Shahrisabz shahri',
+        'Surxondaryo — Termiz shahri',
+        'Surxondaryo — Denov',
+        'Xorazm — Urganch shahri',
+        'Xorazm — Xiva shahri',
+        'Navoiy shahri',
+        'Navoiy viloyati — Zarafshon',
+        'Jizzax shahri',
+        'Sirdaryo — Guliston shahri',
+        'Qoraqalpog\'iston — Nukus shahri'
+      ];
+
+      // Erkaklar kiyimlari katalogi
+      const PRODUCTS = [
+        {
+          id: 'kurtka-klassik',
+          name: 'Klassik Charm Kurtka',
+          category: 'Kurtkalar',
+          price: 420000,
+          badge: 'Hit mahsulot',
+          desc: 'Zamonaviy erkaklar uchun ixcham bichimli, shamoldan himoyalovchi klassik kurtka.',
+          image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'kurtka-qishki',
+          name: 'Qishki Issiq Puffer Kurtka',
+          category: 'Kurtkalar',
+          price: 540000,
+          badge: 'Yangi kolleksiya',
+          desc: 'Sovuq ob-havo uchun qalin astarli va yuqori sifatli matodan tikilgan erkaklar kurtkasi.',
+          image: 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'futbolka-paxta',
+          name: 'Klassik Paxta Futbolka',
+          category: 'Futbolkalar',
+          price: 115000,
+          badge: '100% Paxta',
+          desc: 'Kundalik kiyish uchun havo o\'tkazuvchi, shaklini yo\'qotmaydigan tabiiy paxta futbolka.',
+          image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'futbolka-oversize',
+          name: 'Oversize Street Futbolka',
+          category: 'Futbolkalar',
+          price: 145000,
+          badge: 'Trend',
+          desc: 'Erkin va zamonaviy uslubni sevuvchilar uchun zich matoli oversize erkaklar futbolkasi.',
+          image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'shim-klassik-jinsi',
+          name: 'Klassik Erkaklar Jinsi Shimi',
+          category: 'Shimlar',
+          price: 265000,
+          badge: 'Qulay bichim',
+          desc: 'Harakatni cheklamaydigan elastik tolali, kundalik va ish uslubiga mos jinsi shim.',
+          image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'sviter-xudi',
+          name: 'Kapushonli Xudi & Sviter',
+          category: 'Sviter & Xudi',
+          price: 235000,
+          badge: 'Issiq mato',
+          desc: 'Yumshoq flis ichki qoplamali, qulay cho\'ntakli zamonaviy erkaklar xudisi.',
+          image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80'
+        }
+      ];
+
+      // Ilova holati (State)
+      const state = {
+        activeCategory: 'Barchasi',
+        searchQuery: '',
+        selectedProductId: PRODUCTS[0].id,
+        selectedSize: 'XM',
+        selectedCity: UZBEKISTAN_CITIES[0],
+        cardSizes: PRODUCTS.reduce((acc, item) => {
+          acc[item.id] = 'XM';
+          return acc;
+        }, {})
+      };
+
+      // DOM elementlari havolalari
+      const dom = {
+        header: document.getElementById('siteHeader'),
+        hamburgerBtn: document.getElementById('hamburgerBtn'),
+        mobileDrawer: document.getElementById('mobileDrawer'),
+        drawerBackdrop: document.getElementById('drawerBackdrop'),
+        closeDrawerBtn: document.getElementById('closeDrawerBtn'),
+        headerOrderBtn: document.getElementById('headerOrderBtn'),
+        heroOrderBtn: document.getElementById('heroOrderBtn'),
+        drawerOrderBtn: document.getElementById('drawerOrderBtn'),
+        categoryTabs: document.getElementById('categoryTabs'),
+        searchInput: document.getElementById('productSearchInput'),
+        resultCounter: document.getElementById('resultCounter'),
+        productsGrid: document.getElementById('productsGrid'),
+        // Sahifadagi forma
+        pageOrderForm: document.getElementById('pageOrderForm'),
+        pageFirstName: document.getElementById('pageFirstName'),
+        pageLastName: document.getElementById('pageLastName'),
+        pagePhone: document.getElementById('pagePhone'),
+        pagePhoneGroup: document.getElementById('pagePhoneGroup'),
+        pageProductSelect: document.getElementById('pageProductSelect'),
+        pageSizePills: document.getElementById('pageSizePills'),
+        pageCitySelect: document.getElementById('pageCitySelect'),
+        pageAddressDetail: document.getElementById('pageAddressDetail'),
+        pageSubmitBtn: document.getElementById('pageSubmitBtn'),
+        pageStatusBanner: document.getElementById('pageStatusBanner'),
+        // Xulosa paneli
+        summaryImg: document.getElementById('summaryImg'),
+        summaryProductName: document.getElementById('summaryProductName'),
+        summaryCategory: document.getElementById('summaryCategory'),
+        summaryItemText: document.getElementById('summaryItemText'),
+        summarySizeText: document.getElementById('summarySizeText'),
+        summaryPriceText: document.getElementById('summaryPriceText'),
+        summaryCityText: document.getElementById('summaryCityText'),
+        // Modal oyna
+        orderModalBackdrop: document.getElementById('orderModalBackdrop'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        modalOrderForm: document.getElementById('modalOrderForm'),
+        modalFirstName: document.getElementById('modalFirstName'),
+        modalLastName: document.getElementById('modalLastName'),
+        modalPhone: document.getElementById('modalPhone'),
+        modalPhoneGroup: document.getElementById('modalPhoneGroup'),
+        modalProductSelect: document.getElementById('modalProductSelect'),
+        modalSizePills: document.getElementById('modalSizePills'),
+        modalCitySelect: document.getElementById('modalCitySelect'),
+        modalAddressDetail: document.getElementById('modalAddressDetail'),
+        modalSubmitBtn: document.getElementById('modalSubmitBtn'),
+        modalStatusBanner: document.getElementById('modalStatusBanner'),
+        toastBox: document.getElementById('toastBox'),
+        currentYear: document.getElementById('currentYear')
+      };
+
+      // Narxni so'm formatida ko'rsatish yordamchi funksiyasi
+      function formatPrice(amount) {
+        return Number(amount).toLocaleString('uz-UZ').replace(/,/g, ' ') + " so'm";
+      }
+
+      // Toast xabarnoma ko'rsatish
+      let toastTimer = null;
+      function showToast(message, type = 'success') {
+        if (!dom.toastBox) return;
+        dom.toastBox.textContent = message;
+        dom.toastBox.className = `toast-box show ${type}`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          dom.toastBox.className = 'toast-box';
+        }, 3800);
+      }
+
+      // Telefon raqamni +998 dan keyingi raqamlar ko'rinishida formatlash (masalan: 90 123 45 67)
+      function formatLocalPhoneDigits(rawValue) {
+        const digits = String(rawValue || '').replace(/\D/g, '').slice(0, 9);
+        const parts = [];
+        if (digits.length > 0) parts.push(digits.slice(0, 2));
+        if (digits.length > 2) parts.push(digits.slice(2, 5));
+        if (digits.length > 5) parts.push(digits.slice(5, 7));
+        if (digits.length > 7) parts.push(digits.slice(7, 9));
+        return parts.join(' ');
+      }
+
+      function getRawNineDigits(formattedOrRaw) {
+        return String(formattedOrRaw || '').replace(/\D/g, '').slice(0, 9);
+      }
+
+      // Mahsulotni ID bo'yicha topish
+      function getProductById(id) {
+        return PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
+      }
+
+      // Select ro'yxatlarini mahsulotlar va shaharlar bilan to'ldirish
+      function populateSelectOptions() {
+        const productOptionsHtml = PRODUCTS.map(
+          (p) => `<option value="${p.id}">${p.name} (${formatPrice(p.price)})</option>`
+        ).join('');
+
+        dom.pageProductSelect.innerHTML = productOptionsHtml;
+        dom.modalProductSelect.innerHTML = productOptionsHtml;
+
+        const cityOptionsHtml = UZBEKISTAN_CITIES.map(
+          (city) => `<option value="${city}">${city}</option>`
+        ).join('');
+
+        dom.pageCitySelect.innerHTML = cityOptionsHtml;
+        dom.modalCitySelect.innerHTML = cityOptionsHtml;
+      }
+
+      // Razmer tugmalarini sinxronlashtirish
+      function syncSizePills(containerEl, activeSize) {
+        if (!containerEl) return;
+        containerEl.querySelectorAll('.size-pill').forEach((btn) => {
+          btn.classList.toggle('selected', btn.dataset.size === activeSize);
+        });
+      }
+
+      // Sahifadagi xulosa paneli va selectlarni yangilash
+      function syncOrderUI() {
+        const product = getProductById(state.selectedProductId);
+        dom.pageProductSelect.value = product.id;
+        dom.modalProductSelect.value = product.id;
+        dom.pageCitySelect.value = state.selectedCity;
+        dom.modalCitySelect.value = state.selectedCity;
+
+        syncSizePills(dom.pageSizePills, state.selectedSize);
+        syncSizePills(dom.modalSizePills, state.selectedSize);
+
+        dom.summaryImg.src = product.image;
+        dom.summaryImg.alt = product.name;
+        dom.summaryProductName.textContent = product.name;
+        dom.summaryCategory.textContent = product.category;
+        dom.summaryItemText.textContent = product.name;
+        dom.summarySizeText.textContent = state.selectedSize;
+        dom.summaryPriceText.textContent = formatPrice(product.price);
+        dom.summaryCityText.textContent = state.selectedCity;
+      }
+
+      // Katalog mahsulotlarini filtrlash va chizish
+      function renderProducts() {
+        const query = state.searchQuery.trim().toLowerCase();
+        const filtered = PRODUCTS.filter((item) => {
+          const matchesCategory =
+            state.activeCategory === 'Barchasi' || item.category === state.activeCategory;
+          const matchesSearch =
+            !query ||
+            item.name.toLowerCase().includes(query) ||
+            item.category.toLowerCase().includes(query) ||
+            item.desc.toLowerCase().includes(query);
+          return matchesCategory && matchesSearch;
+        });
+
+        dom.resultCounter.textContent = `${filtered.length} ta mahsulot`;
+
+        if (filtered.length === 0) {
+          dom.productsGrid.innerHTML = `
+            <div class="empty-state">
+              <h3 style="font-size: 1.15rem; margin-bottom: 0.45rem;">Mos kiyim topilmadi</h3>
+              <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                Boshqa so'z bilan qidirib ko'ring yoki "Barchasi" bo'limiga qayting.
+              </p>
+              <button type="button" class="btn-secondary" id="resetFilterBtn">Filtrni tozalash</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById('resetFilterBtn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              state.activeCategory = 'Barchasi';
+              state.searchQuery = '';
+              dom.searchInput.value = '';
+              dom.categoryTabs.querySelectorAll('.cat-btn').forEach((b) => {
+                b.classList.toggle('active', b.dataset.category === 'Barchasi');
+              });
+              renderProducts();
+            });
+          }
+          return;
+        }
+
+        dom.productsGrid.innerHTML = filtered
+          .map((product) => {
+            const activeCardSize = state.cardSizes[product.id] || 'XM';
+            const pillsHtml = SIZES.map(
+              (sz) => `
+                <button
+                  type="button"
+                  class="size-pill ${activeCardSize === sz ? 'selected' : ''}"
+                  data-product-id="${product.id}"
+                  data-size="${sz}"
+                >${sz}</button>
+              `
+            ).join('');
+
+            return `
+              <article class="product-card reveal is-visible" data-id="${product.id}">
+                <div class="product-media">
+                  <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/161b26/d4af37?text=Kiyim+Store';"
+                  />
+                  <span class="product-badge">${product.badge}</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-top">
+                    <h3 class="product-title">${product.name}</h3>
+                    <div class="product-price">${formatPrice(product.price)}</div>
+                  </div>
+                  <p class="product-desc">${product.desc}</p>
+                  <div class="size-selector-block">
+                    <span class="size-label">Razmerni tanlang:</span>
+                    <div class="size-pills">${pillsHtml}</div>
+                    <button
+                      type="button"
+                      class="card-order-btn"
+                      data-order-product="${product.id}"
+                    >
+                      <span>Buyurtma berish</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // Modal oynani ochish va yopish
+      function openOrderModal(productId, size) {
+        if (productId) state.selectedProductId = productId;
+        if (size) state.selectedSize = size;
+        dom.modalStatusBanner.className = 'status-banner';
+        dom.modalStatusBanner.textContent = '';
+        syncOrderUI();
+        dom.orderModalBackdrop.classList.add('open');
+        dom.orderModalBackdrop.setAttribute('aria-hidden', 'false');
+        setTimeout(() => dom.modalFirstName.focus(), 80);
+      }
+
+      function closeOrderModal() {
+        dom.orderModalBackdrop.classList.remove('open');
+        dom.orderModalBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      // Mobil tortmani ochish va yopish
+      function setDrawerState(open) {
+        dom.mobileDrawer.classList.toggle('open', open);
+        dom.drawerBackdrop.classList.toggle('open', open);
+        dom.hamburgerBtn.classList.toggle('open', open);
+        dom.hamburgerBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      // Xato xabarlarini o'rnatish yoki tozalash
+      function setFieldError(inputEl, errorEl, message, groupEl) {
+        if (errorEl) errorEl.textContent = message || '';
+        if (inputEl) inputEl.classList.toggle('invalid', Boolean(message));
+        if (groupEl) groupEl.classList.toggle('invalid', Boolean(message));
+      }
+
+      // Formani tekshirish (validatsiya)
+      function validateOrderForm(data, refs) {
+        let isValid = true;
+
+        const firstNameTrimmed = data.firstName.trim();
+        if (!firstNameTrimmed || firstNameTrimmed.length < 2) {
+          setFieldError(refs.firstNameInput, refs.firstNameErr, 'Ismni kiriting (kamida 2 harf).');
+          isValid = false;
+        } else {
+          setFieldError(refs.firstNameInput, refs.firstNameErr, '');
+        }
+
+        const lastNameTrimmed = data.lastName.trim();
+        if (!lastNameTrimmed || lastNameTrimmed.length < 2) {
+          setFieldError(refs.lastNameInput, refs.lastNameErr, 'Familiyani kiriting (kamida 2 harf).');
+          isValid = false;
+        } else {
+          setFieldError(refs.lastNameInput, refs.lastNameErr, '');
+        }
+
+        const rawPhone = getRawNineDigits(data.phone);
+        if (rawPhone.length !== 9) {
+          setFieldError(
+            refs.phoneInput,
+            refs.phoneErr,
+            "+998 dan keyin 9 ta raqam kiriting (masalan: 90 123 45 67).",
+            refs.phoneGroup
+          );
+          isValid = false;
+        } else {
+          setFieldError(refs.phoneInput, refs.phoneErr, '', refs.phoneGroup);
+        }
+
+        if (!data.productId) {
+          setFieldError(refs.productSelect, refs.productErr, 'Xarid qilinadigan kiyimni tanlang.');
+          isValid = false;
+        } else {
+          setFieldError(refs.productSelect, refs.productErr, '');
+        }
+
+        if (!SIZES.includes(data.size)) {
+          setFieldError(null, refs.sizeErr, 'Razmerni tanlang (M, XM, XL yoki X).');
+          isValid = false;
+        } else {
+          setFieldError(null, refs.sizeErr, '');
+        }
+
+        if (!data.city) {
+          setFieldError(refs.citySelect, refs.cityErr, 'Shahar yoki viloyatni tanlang.');
+          isValid = false;
+        } else {
+          setFieldError(refs.citySelect, refs.cityErr, '');
+        }
+
+        return isValid;
+      }
+
+      // Telegram xabar matnini shakllantirish
+      function buildTelegramMessage(order) {
+        const product = getProductById(order.productId);
+        const rawPhone = getRawNineDigits(order.phone);
+        const formattedPhone = `+998 ${formatLocalPhoneDigits(rawPhone)}`;
+        const detailPart = order.addressDetail.trim() ? `, ${order.addressDetail.trim()}` : '';
+
+        return [
+          '🛍 <b>YANGI BUYURTMA — KIYIM STORE</b>',
+          '',
+          `👤 <b>Ism:</b> ${escapeHtml(order.firstName.trim())}`,
+          `👥 <b>Familiya:</b> ${escapeHtml(order.lastName.trim())}`,
+          `📞 <b>Telefon:</b> ${escapeHtml(formattedPhone)}`,
+          `👕 <b>Xarid qilgan kiyimi:</b> ${escapeHtml(product.name)} (${escapeHtml(product.category)})`,
+          `📏 <b>Razmer:</b> ${escapeHtml(order.size)}`,
+          `💰 <b>Narxi:</b> ${escapeHtml(formatPrice(product.price))}`,
+          `📍 <b>Manzil:</b> ${escapeHtml(order.city)}${escapeHtml(detailPart)}`
+        ].join('\n');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      // Telegram Bot API ga so'rov yuborish
+      async function sendOrderToTelegram(order) {
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        const text = buildTelegramMessage(order);
+
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: text,
+            parse_mode: 'HTML'
+          })
+        });
+
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (parseErr) {
+          throw new Error("Telegram javobini o'qishda xatolik yuz berdi.");
+        }
+
+        if (!response.ok || !result || !result.ok) {
+          const apiDesc = result && result.description ? result.description : 'Telegram API xatosi';
+          throw new Error(apiDesc);
+        }
+
+        return result;
+      }
+
+      // Forma yuborilishini boshqarish (sahifadagi va modal formasi uchun umumiy)
+      function attachFormHandler(config) {
+        config.phoneInput.addEventListener('input', (e) => {
+          e.target.value = formatLocalPhoneDigits(e.target.value);
+          setFieldError(config.phoneInput, config.phoneErr, '', config.phoneGroup);
+        });
+
+        config.productSelect.addEventListener('change', (e) => {
+          state.selectedProductId = e.target.value;
+          syncOrderUI();
+        });
+
+        config.citySelect.addEventListener('change', (e) => {
+          state.selectedCity = e.target.value;
+          syncOrderUI();
+        });
+
+        config.sizePills.addEventListener('click', (e) => {
+          const pill = e.target.closest('.size-pill');
+          if (!pill) return;
+          state.selectedSize = pill.dataset.size;
+          setFieldError(null, config.sizeErr, '');
+          syncOrderUI();
+        });
+
+        config.form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          config.banner.className = 'status-banner';
+          config.banner.textContent = '';
+
+          const formData = {
+            firstName: config.firstNameInput.value,
+            lastName: config.lastNameInput.value,
+            phone: config.phoneInput.value,
+            productId: config.productSelect.value,
+            size: state.selectedSize,
+            city: config.citySelect.value,
+            addressDetail: config.addressInput.value
+          };
+
+          if (!validateOrderForm(formData, config)) {
+            config.banner.textContent = "Iltimos, majburiy maydonlarni to'g'ri to'ldiring.";
+            config.banner.className = 'status-banner show error';
+            return;
+          }
+
+          const originalBtnHtml = config.submitBtn.innerHTML;
+          config.submitBtn.disabled = true;
+          config.submitBtn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Yuborilmoqda...</span>`;
+
+          try {
+            await sendOrderToTelegram(formData);
+
+            const product = getProductById(formData.productId);
+            const successMsg = `Buyurtmangiz qabul qilindi! (${product.name}, razmer: ${formData.size}, ${formData.city})`;
+
+            config.banner.textContent = successMsg;
+            config.banner.className = 'status-banner show success';
+            showToast(successMsg, 'success');
+
+            config.firstNameInput.value = '';
+            config.lastNameInput.value = '';
+            config.phoneInput.value = '';
+            config.addressInput.value = '';
+
+            if (config.isModal) {
+              setTimeout(() => {
+                closeOrderModal();
+              }, 1100);
+            }
+          } catch (err) {
+            const failMsg =
+              "Buyurtmani yuborishda xatolik yuz berdi. Internet aloqasini tekshirib, qayta urinib ko'ring.";
+            config.banner.textContent = failMsg;
+            config.banner.className = 'status-banner show error';
+            showToast("Yuborishda xatolik yuz berdi.", 'error');
+          } finally {
+            config.submitBtn.disabled = false;
+            config.submitBtn.innerHTML = originalBtnHtml;
+          }
+        });
+      }
+
+      // Scroll-reveal kuzatuvchisi (IntersectionObserver)
+      function initScrollReveal() {
+        const revealEls = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+      }
+
+      // Barcha hodisalarni ulash
+      function bindEvents() {
+        window.addEventListener('scroll', () => {
+          dom.header.classList.toggle('scrolled', window.scrollY > 16);
+        });
+
+        dom.hamburgerBtn.addEventListener('click', () => {
+          const isOpen = dom.mobileDrawer.classList.contains('open');
+          setDrawerState(!isOpen);
+        });
+
+        dom.closeDrawerBtn.addEventListener('click', () => setDrawerState(false));
+        dom.drawerBackdrop.addEventListener('click', () => setDrawerState(false));
+
+        dom.mobileDrawer.querySelectorAll('.drawer-link').forEach((link) => {
+          link.addEventListener('click', () => setDrawerState(false));
+        });
+
+        dom.headerOrderBtn.addEventListener('click', () => openOrderModal());
+        dom.heroOrderBtn.addEventListener('click', () => openOrderModal());
+        dom.drawerOrderBtn.addEventListener('click', () => {
+          setDrawerState(false);
+          openOrderModal();
+        });
+
+        dom.closeModalBtn.addEventListener('click', closeOrderModal);
+        dom.orderModalBackdrop.addEventListener('click', (e) => {
+          if (e.target === dom.orderModalBackdrop) {
+            closeOrderModal();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeOrderModal();
+            setDrawerState(false);
+          }
+        });
+
+        // Kategoriya filtri
+        dom.categoryTabs.addEventListener('click', (e) => {
+          const btn = e.target.closest('.cat-btn');
+          if (!btn) return;
+          state.activeCategory = btn.dataset.category;
+          dom.categoryTabs.querySelectorAll('.cat-btn').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          renderProducts();
+        });
+
+        // Qidiruv maydoni
+        dom.searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderProducts();
+        });
+
+        // Katalog kartalari ichidagi razmer va "Buyurtma berish" tugmalari
+        dom.productsGrid.addEventListener('click', (e) => {
+          const sizePill = e.target.closest('.size-pill');
+          if (sizePill) {
+            const pId = sizePill.dataset.productId;
+            const sz = sizePill.dataset.size;
+            state.cardSizes[pId] = sz;
+            state.selectedProductId = pId;
+            state.selectedSize = sz;
+
+            const card = sizePill.closest('.product-card');
+            if (card) {
+              card.querySelectorAll('.size-pill').forEach((pill) => {
+                pill.classList.toggle('selected', pill.dataset.size === sz);
+              });
+            }
+            syncOrderUI();
+            return;
+          }
+
+          const orderBtn = e.target.closest('[data-order-product]');
+          if (orderBtn) {
+            const pId = orderBtn.dataset.orderProduct;
+            const chosenSize = state.cardSizes[pId] || state.selectedSize || 'XM';
+            openOrderModal(pId, chosenSize);
+          }
+        });
+
+        // Sahifadagi va modal ichidagi formalarni bog'lash
+        attachFormHandler({
+          isModal: false,
+          form: dom.pageOrderForm,
+          firstNameInput: dom.pageFirstName,
+          firstNameErr: document.getElementById('err-pageFirstName'),
+          lastNameInput: dom.pageLastName,
+          lastNameErr: document.getElementById('err-pageLastName'),
+          phoneInput: dom.pagePhone,
+          phoneGroup: dom.pagePhoneGroup,
+          phoneErr: document.getElementById('err-pagePhone'),
+          productSelect: dom.pageProductSelect,
+          productErr: document.getElementById('err-pageProductSelect'),
+          sizePills: dom.pageSizePills,
+          sizeErr: document.getElementById('err-pageSize'),
+          citySelect: dom.pageCitySelect,
+          cityErr: document.getElementById('err-pageCitySelect'),
+          addressInput: dom.pageAddressDetail,
+          submitBtn: dom.pageSubmitBtn,
+          banner: dom.pageStatusBanner
+        });
+
+        attachFormHandler({
+          isModal: true,
+          form: dom.modalOrderForm,
+          firstNameInput: dom.modalFirstName,
+          firstNameErr: document.getElementById('err-modalFirstName'),
+          lastNameInput: dom.modalLastName,
+          lastNameErr: document.getElementById('err-modalLastName'),
+          phoneInput: dom.modalPhone,
+          phoneGroup: dom.modalPhoneGroup,
+          phoneErr: document.getElementById('err-modalPhone'),
+          productSelect: dom.modalProductSelect,
+          productErr: document.getElementById('err-modalProductSelect'),
+          sizePills: dom.modalSizePills,
+          sizeErr: document.getElementById('err-modalSize'),
+          citySelect: dom.modalCitySelect,
+          cityErr: document.getElementById('err-modalCitySelect'),
+          addressInput: dom.modalAddressDetail,
+          submitBtn: dom.modalSubmitBtn,
+          banner: dom.modalStatusBanner
+        });
+      }
+
+      // Dasturni ishga tushirish
+      function init() {
+        if (dom.currentYear) {
+          dom.currentYear.textContent = String(new Date().getFullYear());
+        }
+        populateSelectOptions();
+        syncOrderUI();
+        renderProducts();
+        bindEvents();
+        initScrollReveal();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
